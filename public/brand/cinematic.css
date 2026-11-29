@@ -1,0 +1,39 @@
+/* Presentación 3D de cinco segundos, independiente de la disponibilidad del servidor. */
+.rp-cinematic-pending { overflow: hidden; }
+.rp-cinematic { position: fixed; inset: 0; z-index: 11000; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background: #020806; color: #f4f5ed; isolation: isolate; font-family: 'RP Manrope', system-ui, sans-serif; }
+.rp-cinematic[hidden] { display: none !important; }
+.rp-cinematic-pending .rp-cinematic[hidden] { display: flex !important; }
+.rp-cinematic__stage, .rp-cinematic__shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rp-cinematic__stage { z-index: -2; opacity: 0; }
+.rp-cinematic-playing .rp-cinematic__stage { opacity: 1; }
+.rp-cinematic__stage canvas { display: block; width: 100%; height: 100%; }
+.rp-cinematic__preparing { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; color: #c8d1c6; font: 13px system-ui, sans-serif; letter-spacing: .08em; z-index: -1; }
+.rp-cinematic__preparing i { width: 28px; height: 28px; border: 2px solid rgb(255 179 38 / .2); border-top-color: #ffb326; border-radius: 50%; animation: rp-scene-prepare 1s linear infinite; }
+.rp-cinematic-playing .rp-cinematic__preparing { display: none; }
+@keyframes rp-scene-prepare { to { transform: rotate(360deg); } }
+.rp-cinematic__shade { z-index: -1; background: linear-gradient(180deg, rgb(0 5 3 / .55), transparent 24%, transparent 62%, rgb(0 5 3 / .85)); }
+.rp-cinematic__top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: max(28px, env(safe-area-inset-top)) max(36px, env(safe-area-inset-right)) 0 max(36px, env(safe-area-inset-left)); }
+.rp-cinematic__brand { display: inline-flex; align-items: baseline; font-size: 20px; font-weight: 800; letter-spacing: -.9px; white-space: nowrap; }
+.rp-cinematic__brand > span { color: #c8d1c6; margin-left: 4px; }
+.rp-cinematic__brand > i { align-self: center; width: 7px; height: 7px; margin-left: 10px; background: #ffb326; border-radius: 50%; }
+.rp-cinematic__skip { display: inline-flex; align-items: center; gap: 18px; min-height: 44px; padding: 9px 17px; border: 1px solid rgb(244 245 237 / .35); border-radius: 999px; color: inherit; background: rgb(0 0 0 / .25); font: 500 13px/1.2 system-ui, sans-serif; cursor: pointer; }
+.rp-cinematic__skip:hover { border-color: #ffb326; background: rgb(255 179 38 / .13); }
+.rp-cinematic__skip:focus-visible { outline: 3px solid #ffb326; outline-offset: 4px; }
+.rp-cinematic__skip > span { font-size: 20px; }
+.rp-cinematic__bottom { width: min(500px, calc(100% - 72px)); margin: 0 36px max(38px, env(safe-area-inset-bottom)); }
+.rp-cinematic__eyebrow { font: 600 10px/1.2 system-ui, sans-serif; letter-spacing: .26em; color: #e8c779; }
+.rp-cinematic__bottom p { margin: 9px 0 20px; font-size: clamp(25px, 3.5vw, 44px); font-weight: 800; letter-spacing: -.045em; line-height: 1.1; }
+.rp-cinematic__line { display: block; width: 110px; height: 2px; background: rgb(244 245 237 / .25); overflow: hidden; }
+.rp-cinematic__line > i { display: block; width: 100%; height: 100%; background: #ffb326; transform: scaleX(0); transform-origin: left; }
+.rp-cinematic-playing .rp-cinematic__line > i { animation: rp-film-line 5s linear both; }
+.rp-cinematic.is-revealing { opacity: 0; transition: opacity 160ms ease-out; pointer-events: none; }
+.rp-cinematic__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes rp-film-line { to { transform: scaleX(1); } }
+@media (max-width: 600px) {
+    .rp-cinematic__top { padding: max(22px, env(safe-area-inset-top)) 20px 0; gap: 12px; }
+    .rp-cinematic__brand { font-size: 17px; }
+    .rp-cinematic__skip { gap: 8px; padding-inline: 12px; font-size: 12px; }
+    .rp-cinematic__bottom { width: calc(100% - 40px); margin-inline: 20px; margin-bottom: max(32px, env(safe-area-inset-bottom)); }
+    .rp-cinematic__bottom p { max-width: 250px; font-size: 35px; }
+}
+@media (prefers-reduced-motion: reduce) { .rp-cinematic { display: none !important; } .rp-cinematic__line > i { animation: none; } }

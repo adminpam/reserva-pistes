@@ -54,12 +54,14 @@
     <link rel="stylesheet" href="{{ \App\Support\FrontendAsset::url('ui/sounds.css') }}">
     <script type="module" src="{{ \App\Support\FrontendAsset::url('ui/sounds.js') }}"></script>
     <script type="module" src="{{ \App\Support\FrontendAsset::url('brand/gateway-navigation.js') }}"></script>
+    @if(request()->routeIs('home')) @include('partials.cinematic-head') @endif
     @stack('styles')
 </head>
 <body @class(['rp-home-page' => request()->routeIs('home'), 'rp-app' => !request()->routeIs('login', 'register')])>
 
 {{-- Carga inicial: una vez por sesión; la entrada estática evita repetirla. --}}
 @include('partials.intro')
+@if(request()->routeIs('home')) @include('partials.cinematic') @endif
 
 <header class="site-header">
     <a class="brand" href="{{ route('home') }}">
