@@ -54,6 +54,10 @@ Route::middleware(["auth", "auth.session", "role:admin"])->prefix("admin")->name
     Route::delete("/users/{user}", [App\Http\Controllers\Admin\AdminUserController::class, "destroy"])->name("users.destroy");
 });
 
+// --- Buscador de alternativas reales: solo lectura ---
+Route::get('/encuentra-partido', App\Http\Controllers\MatchFinderController::class)->middleware('auth.session')->name('finder.index');
+Route::get('/api/match-finder', App\Http\Controllers\MatchFinderController::class)->middleware('auth.session')->name('finder.results');
+
 // --- Mapa de clubes ---
 Route::get("/", [App\Http\Controllers\MapController::class, "index"])->name("home");
 Route::get("/api/clubs", [App\Http\Controllers\MapController::class, "clubs"])->name("api.clubs");

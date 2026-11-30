@@ -22,11 +22,17 @@ class ClubController extends Controller
         $date = $validator->fails() ? now()->toDateString() : $input['date'];
         $selectedSportSlugs = SportSelection::fromRequest($request);
         $this->loadCourts($club, $selectedSportSlugs);
+        $selectionValidator = Validator::make($request->only('court', 'hour'), [
+            'court' => ['nullable', 'integer', 'min:1'], 'hour' => ['nullable', 'integer', 'between:0,23'],
+        ]);
+        $selection = $selectionValidator->fails() ? [] : $selectionValidator->validated();
 
         return view('clubs.show', [
             'club' => $club,
             'selectedSportSlugs' => $selectedSportSlugs,
             'date' => $date,
+            'preselectedCourtId' => $selection['court'] ?? null,
+            'preselectedHour' => $selection['hour'] ?? null,
             'availability' => $this->availability->forDate($club, $date),
             'hasOutdoor' => $club->courts->contains('is_outdoor', true),
         ]);

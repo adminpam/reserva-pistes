@@ -23,7 +23,7 @@
 @forelse($matches as $match)
     @php($apuntado = $match->players->contains('id', auth()->id()))
     @php($capacity = (int) $match->court->sport->players_per_match)
-    <article class="rp-record rp-match-offer">
+    <article class="rp-record rp-match-offer" id="match-{{ $match->id }}">
         <span class="rp-sport-disc">@include('partials.sport-icon', ['slug' => $match->court->sport->slug])</span>
         <div>
             <h3>{{ $match->court->sport->name }}</h3>
