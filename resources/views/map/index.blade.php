@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{{ \App\Support\FrontendAsset::url('ui/home.css') }}">
     <link rel="stylesheet" href="{{ \App\Support\FrontendAsset::url('ui/sport-selection.css') }}">
     <link rel="stylesheet" href="{{ \App\Support\FrontendAsset::url('ui/map-cards.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\FrontendAsset::url('ui/club-comparison.css') }}">
     <script type="module" src="{{ \App\Support\FrontendAsset::url('ui/club-explorer.js') }}"></script>
 @endpush
 
@@ -38,6 +39,32 @@
         <path d="M317 69v103" stroke="#ffb21d" stroke-width="4"/>
         <ellipse cx="317" cy="121" rx="35" ry="22" stroke="#ffb21d" stroke-width="4"/>
     </svg>
+</section>
+
+<section class="rp-compare-panel" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Comparar clubes</h2>
+    @if($clubsForComparison->count() >= 2)
+        <form method="get" action="{{ route('clubs.compare') }}" class="rp-compare-form">
+            @foreach(['first' => 'Primer club', 'second' => 'Segundo club'] as $field => $label)
+                <label>{{ $label }}
+                    <select name="{{ $field }}" required>
+                        <option value="">Selecciona un club</option>
+                        @foreach($clubsForComparison as $club)
+                            <option value="{{ $club->id }}" @selected(old($field) == $club->id)>
+                                {{ $club->name }}{{ $club->city ? ' · '.$club->city : '' }}
+                            </option>
+                        @endforeach
+                    </select>
+                </label>
+            @endforeach
+            <button type="submit" class="btn btn-primary">Comparar</button>
+        </form>
+    @else
+        <p>Se necesitan dos clubes en el catálogo para comparar.</p>
+    @endif
+    @if($errors->clubComparison->any())
+        <p role="alert">{{ $errors->clubComparison->first() }}</p>
+    @endif
 </section>
 
 <section class="rp-explorer" aria-label="Encuentra tu club" data-rp-explorer data-drawer-state="map">
