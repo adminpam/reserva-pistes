@@ -55,6 +55,7 @@ Route::middleware(["auth", "auth.session", "role:admin"])->prefix("admin")->name
 });
 
 // --- Buscador de alternativas reales: solo lectura ---
+Route::get('/cancha-viva', App\Http\Controllers\LiveCourtController::class)->middleware('auth.session')->name('live-court.index');
 Route::get('/encuentra-partido', App\Http\Controllers\MatchFinderController::class)->middleware('auth.session')->name('finder.index');
 Route::get('/api/match-finder', App\Http\Controllers\MatchFinderController::class)->middleware('auth.session')->name('finder.results');
 
