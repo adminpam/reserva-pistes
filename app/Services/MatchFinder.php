@@ -12,7 +12,7 @@ use Illuminate\Support\Carbon;
 // existentes, que vuelven a comprobar hora, capacidad, nivel y precio.
 class MatchFinder
 {
-    public function search(array $filters, ?User $user = null): array
+    public function search(array $filters, ?User $user = null, bool $agenda = false): array
     {
         $checkedAt = now();
         $day = Carbon::createFromFormat('!Y-m-d', $filters['date']);
@@ -94,6 +94,13 @@ class MatchFinder
                 $items[] = $item;
             }
         }
+        if ($agenda) {
+            usort($items, fn ($a, $b) => [$a['starts_at'], $a['price_cents'], $a['id']]
+                <=> [$b['starts_at'], $b['price_cents'], $b['id']]);
+
+            return ['checked_at' => $checkedAt, 'groups' => collect($items)->groupBy('kind')];
+        }
+
         usort($items, fn ($a, $b) => [$a['kind'] === 'match' ? 0 : 1, $a['price_cents'], $a['starts_at'], $a['id']]
             <=> [$b['kind'] === 'match' ? 0 : 1, $b['price_cents'], $b['starts_at'], $b['id']]);
 
