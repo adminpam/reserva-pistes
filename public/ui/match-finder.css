@@ -1,0 +1,65 @@
+/* Buscador: cada resultado explica su encaje. Estilos limitados a esta página. */
+.rp-finder { max-width:1420px; margin:0 auto; color:#073c34; }
+.rp-finder-hero { display:grid; grid-template-columns:1.6fr 1fr; align-items:center; gap:40px; padding:42px; border-radius:24px; background:#003d35; color:#fff; overflow:hidden; }
+.rp-finder h1 { font:800 clamp(32px,4vw,58px)/1.05 'Manrope',sans-serif; letter-spacing:-.045em; margin:10px 0 20px; color:inherit; }
+.rp-finder-hero p { max-width:50ch; line-height:1.6; color:#d6e9e1; }
+.rp-finder .rp-finder-eyebrow { text-transform:uppercase; letter-spacing:.15em; font-size:11px; font-weight:800; }
+.rp-finder-hero .rp-finder-eyebrow { color:#ffd36c; }
+.rp-finder-example { border-left:1px solid #ffffff35; padding-left:32px; }
+.rp-finder-example>span:first-child { display:block; font-size:42px; color:#ffbf3a; }
+.rp-finder-example p { font-size:clamp(19px,2vw,28px); letter-spacing:-.02em; font-weight:700; margin:6px 0 16px; }
+.rp-finder-example>span:last-child { color:#b0cfc3; font-size:12px; }
+.rp-finder-form { background:#fff; border:1px solid #dbe7df; border-radius:24px; padding:28px; margin:20px 0 40px; box-shadow:0 10px 30px #003c3507; }
+.rp-finder-sports { border:0; padding:0; margin:0 0 24px; min-width:0; }
+.rp-finder-sports legend { font-size:20px; font-weight:800; margin-bottom:5px; }
+.rp-finder-sports>p,.rp-finder-form-footer p { color:#627b73; font-size:13px; line-height:1.5; }
+.rp-finder-sport-list { display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
+.rp-finder-sport { position:relative; }
+.rp-finder-sport input { position:absolute; width:1px; height:1px; opacity:0; }
+.rp-finder-sport label { display:flex; align-items:center; gap:9px; min-height:48px; padding:8px 12px; border:1px solid #dbe7df; border-radius:40px; cursor:pointer; background:#fff; font-size:13px; font-weight:700; }
+.rp-finder-sport .rp-sport-icon { width:25px; height:25px; }
+.rp-finder-sport i { width:17px; height:17px; border:1px solid #d0dbd5; border-radius:50%; margin-left:7px; }
+.rp-finder-sport input:checked+label i { border:5px solid #ffb21d; box-shadow:0 0 0 4px #ffb21d16; }
+.rp-finder-sport input:focus-visible+label { outline:3px solid #07766a; outline-offset:3px; }
+.rp-finder-fields { display:grid; grid-template-columns:1.25fr .7fr .7fr 1.2fr 1.5fr; gap:14px; }
+.rp-finder .rp-field { min-width:0; }
+.rp-finder-form-footer { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-top:22px; margin-top:24px; border-top:1px solid #e5ece7; }
+.rp-finder .btn { border-radius:40px; gap:10px; white-space:normal; text-align:center; }
+.rp-finder-preset { color:#006b5c; background:none; padding:8px 0; border:0; text-decoration:underline; font:inherit; font-size:12px; cursor:pointer; }
+.rp-finder-results-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:18px; }
+.rp-finder h2 { font:800 clamp(24px,3vw,36px)/1.2 'Manrope',sans-serif; letter-spacing:-.03em; margin:8px 0; }
+.rp-finder-results-heading p { color:#60766f; font-size:13px; line-height:1.6; }
+.rp-finder-note { padding:14px 18px; background:#f0f6f2; border-radius:12px; margin:14px 0; font-size:13px; line-height:1.6; }
+.rp-finder-map-wrap { border:1px solid #d9e7df; border-radius:20px; overflow:hidden; margin:20px 0; background:#e7efea; }
+#finder-map { height:340px; position:relative; z-index:1; }
+.rp-finder-map-wrap>p { padding:10px 16px; margin:0; background:#fff; font-size:12px; line-height:1.5; }
+.rp-finder-pin { background:#ffb21d; border:3px solid #fff; border-radius:50%; width:32px!important; height:32px!important; color:#003d35; display:grid; place-items:center; font-weight:800; box-shadow:0 2px 10px #003c3530; }
+.rp-finder-pin.is-selected { background:#006a59; color:#fff; }
+.rp-finder-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.rp-finder-card { background:#fff; border:1px solid #dce7e0; border-radius:20px; overflow:hidden; scroll-margin-top:100px; display:flex; flex-direction:column; }
+.rp-finder-card.is-selected { border-color:#087765; box-shadow:0 0 0 3px #08776520; }
+.rp-finder-card figure { position:relative; margin:0; height:155px; background:#dde7df; }
+.rp-finder-card figure img { width:100%; height:100%; object-fit:cover; }
+.rp-finder-card figcaption { position:absolute; bottom:8px; right:10px; background:#003c35bb; color:#fff; padding:3px 7px; border-radius:6px; font-size:9px; }
+.rp-finder-type { position:absolute; top:12px; left:12px; padding:6px 11px; border-radius:30px; background:#fff9e9; color:#513f10; font-size:11px; font-weight:800; }
+.rp-finder-card-body { padding:22px; flex:1; display:flex; flex-direction:column; }
+.rp-finder-card-sport { color:#087262; text-transform:uppercase; letter-spacing:.06em; font-size:11px; font-weight:800; }
+.rp-finder h3 { margin:7px 0; font-size:21px; line-height:1.25; letter-spacing:-.025em; }
+.rp-finder-card-body>p:not(.rp-finder-card-sport) { color:#63786f; font-size:12px; }
+.rp-finder-card ul { margin:18px 0 24px; padding-left:18px; color:#365d50; font-size:12px; line-height:1.7; flex:1; }
+.rp-finder-card li::marker { color:#15846d; }
+.rp-finder-card-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:9px; border-top:1px solid #edf1ed; padding-top:16px; }
+.rp-finder-card-price strong { font-size:27px; letter-spacing:-.04em; }
+.rp-finder-card-price span { font-size:10px; color:#698078; }
+.rp-finder-card-actions { display:flex; align-items:center; flex-wrap:wrap; gap:13px; margin-top:16px; }
+.rp-finder-card-actions .btn { font-size:12px; padding:11px 15px; }
+.rp-finder-card-actions button { border:0; background:none; color:#086e5e; text-decoration:underline; font:inherit; font-size:12px; cursor:pointer; padding:8px 0; }
+.rp-finder-footnote { color:#62786e; font-size:11px; line-height:1.7; margin:20px 0; }
+.rp-finder-empty,.rp-finder-welcome { border:1px dashed #cddfd4; border-radius:22px; text-align:center; padding:42px 24px; background:#f8fbf8; }
+.rp-finder-empty p,.rp-finder-welcome p { max-width:55ch; margin:14px auto; color:#5b7468; line-height:1.6; }
+.rp-finder-welcome>span { display:block; color:#99b4a4; font-size:52px; }
+.rp-finder :is(a,button):focus-visible { outline:3px solid #087765; outline-offset:4px; }
+@media(max-width:1050px) { .rp-finder-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .rp-finder-fields { grid-template-columns:repeat(3,minmax(0,1fr)); } .rp-finder-hero { padding:30px; gap:25px; } }
+@media(max-width:650px) { .rp-finder-hero { grid-template-columns:1fr; padding:26px 22px; gap:22px; } .rp-finder-example { border-left:0; border-top:1px solid #ffffff35; padding:18px 0 0; } .rp-finder-example>span:first-child { display:none; } .rp-finder-example p { font-size:19px; } .rp-finder-example br { display:none; } .rp-finder-form { padding:22px 16px; border-radius:20px; margin-bottom:28px; } .rp-finder-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } .rp-finder-fields>.rp-field:first-child,.rp-finder-fields>.rp-field:last-child { grid-column:1/-1; } .rp-finder-form-footer,.rp-finder-results-heading { display:block; } .rp-finder-form-footer>.btn { width:100%; margin-top:18px; } .rp-finder-grid { grid-template-columns:1fr; } #finder-map { height:260px; } .rp-finder-card figure { height:180px; } }
+
+.rp-finder-map-wrap { scroll-margin-top:100px; }

@@ -32,9 +32,10 @@
         $slots = collect($courtAvailability['hours'] ?? []);
         $hours = $slots->pluck('hour')->all();
         $available = $slots->where('available', true)->pluck('hour')->values();
-        $selectedHour = (string) old('court_id') === (string) $court->id ? old('hour', $available->first()) : $available->first();
+        $preferredHour = (string) ($preselectedCourtId ?? '') === (string) $court->id ? ($preselectedHour ?? $available->first()) : $available->first();
+        $selectedHour = (string) old('court_id') === (string) $court->id ? old('hour', $preferredHour) : $preferredHour;
     @endphp
-    <section class="rp-panel rp-court" aria-labelledby="court-{{ $court->id }}-title">
+    <section id="court-{{ $court->id }}" class="rp-panel rp-court" aria-labelledby="court-{{ $court->id }}-title">
         @include('partials.sport-icon', ['slug' => $court->sport->slug])
         <div>
             <h3 id="court-{{ $court->id }}-title">{{ $court->name }} — {{ $court->sport->name }}</h3>
