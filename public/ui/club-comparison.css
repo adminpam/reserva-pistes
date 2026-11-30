@@ -1,0 +1,46 @@
+.rp-compare-panel {
+    margin: 24px auto;
+    padding: clamp(12px, 3vw, 28px);
+    max-width: 1420px;
+    border: 1px solid #dbe7df;
+    border-radius: 20px;
+    background: #fff;
+    color: #073c34;
+}
+.rp-compare-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+}
+.rp-compare-form label {
+    flex: 1 1 220px;
+    min-width: 0;
+    font-weight: 700;
+}
+.rp-compare-form select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #8ea79b;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+}
+.rp-compare-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+.rp-compare-table th, .rp-compare-table td {
+    padding: clamp(6px, 2vw, 16px);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #dbe7df;
+}
+.rp-compare-table thead { background: #edf5f1; }
+.rp-compare-table th:first-child { width: 27%; }
+.rp-compare-panel a { text-decoration: underline; }

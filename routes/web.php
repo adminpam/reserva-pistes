@@ -62,6 +62,7 @@ Route::get('/api/match-finder', App\Http\Controllers\MatchFinderController::clas
 // --- Mapa de clubes ---
 Route::get("/", [App\Http\Controllers\MapController::class, "index"])->name("home");
 Route::get("/api/clubs", [App\Http\Controllers\MapController::class, "clubs"])->name("api.clubs");
+Route::get('/comparar-clubes', App\Http\Controllers\ClubComparisonController::class)->name('clubs.compare');
 Route::get("/clubs/{club}", [App\Http\Controllers\ClubController::class, "show"])->name("clubs.show");
 Route::get("/clubs/{club}/availability", [App\Http\Controllers\ClubController::class, "availability"])->name("clubs.availability");
 

@@ -23,7 +23,11 @@ class MapController extends Controller
             return $position === false ? count($order) : $position;
         })->values();
 
-        return view('map.index', ['sports' => $sports, 'selectedSportSlugs' => SportSelection::fromRequest($request)]);
+        return view('map.index', [
+            'sports' => $sports,
+            'selectedSportSlugs' => SportSelection::fromRequest($request),
+            'clubsForComparison' => Club::orderBy('name')->orderBy('id')->get(['id', 'name', 'city']),
+        ]);
     }
 
     public function clubs(Request $request): JsonResponse
