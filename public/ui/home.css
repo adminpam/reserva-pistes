@@ -146,7 +146,7 @@
     .rp-sports__count span { font-size:16px; white-space:nowrap; }
 }
 @media(max-width:720px) {
-    .rp-home-page { overflow:hidden; }
+    .rp-home-page { overflow-x:clip; }
     .rp-home-page .site-main { padding:0; margin:0; max-width:none; }
     .rp-home-page .site-footer,.rp-home-hero { display:none; }
     .rp-explorer { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); gap:0; width:100%; height:calc(100svh - var(--rp-header-h) - 72px - env(safe-area-inset-bottom)); height:calc(100dvh - var(--rp-header-h) - 72px - env(safe-area-inset-bottom)); min-height:0; overflow:hidden; overflow:clip; }
