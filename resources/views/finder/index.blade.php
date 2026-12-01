@@ -33,6 +33,7 @@
         </div>
         <div class="rp-finder-form-footer"><div><p id="finder-price-help">Importe total de la pista, no por persona. Los pagos de esta aplicación son de prueba.</p><button type="button" class="rp-finder-preset" data-finder-tomorrow="{{ now()->addDay()->toDateString() }}" hidden>Mañana por la tarde · 18–22 h</button></div><button class="btn btn-primary" type="submit" @disabled($sports->isEmpty())>Encontrar mi plan <span aria-hidden="true">↗</span></button></div>
     </form>
+    @include('partials.saved-finder-options')
     @if($result !== null)
     <section class="rp-finder-results" aria-labelledby="finder-results-title">
         <div class="rp-finder-results-heading"><div><p class="rp-finder-eyebrow">Por qué encaja contigo</p><h2 id="finder-results-title">{{ $result['total'] === 1 ? 'Una opción para jugar' : $result['total'].' opciones para jugar' }}</h2><p>{{ \Illuminate\Support\Carbon::parse($result['date'])->translatedFormat('j \d\e F') }} · {{ sprintf('%02d:00–%02d:00', $filters['from_hour'], $filters['to_hour']) }} · hasta {{ \App\Support\Ui::euros($result['budget_cents']) }}</p></div><p>Primero partidos con plaza; después precio y hora.</p></div>

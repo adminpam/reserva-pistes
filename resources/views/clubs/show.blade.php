@@ -12,6 +12,7 @@
         <p class="rp-club-address">@include('partials.ui-icon', ['name' => 'pin']) <span>{{ trim(($club->address ?? '').($club->city ? ', '.$club->city : ''), ', ') ?: 'Dirección no disponible' }}</span></p>
         <div class="rp-tag-list">@foreach($club->sportList()->filter() as $sport)<span class="rp-sport-tag">@include('partials.sport-icon', ['slug' => $sport->slug]) {{ $sport->name }}</span>@endforeach</div>
         @if($club->description)<p class="rp-small">{{ $club->description }}</p>@endif
+        @include('partials.saved-club-button', ['club' => $club])
     </div>
     @if($hasOutdoor)<div id="weather" class="weather" data-lat="{{ $club->lat }}" data-lng="{{ $club->lng }}" hidden></div>@endif
 </section>
