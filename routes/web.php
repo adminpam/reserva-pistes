@@ -18,6 +18,7 @@ Route::post("/logout", [AuthController::class, "logout"])->middleware(["auth", "
 Route::middleware(["auth", "auth.session"])->group(function () {
     Route::get("/matches", [App\Http\Controllers\MatchController::class, "index"])->name("matches.index");
     Route::get("/my/matches", [App\Http\Controllers\MatchController::class, "mine"])->name("matches.mine");
+    Route::get('/my/matches/{booking}/calendar', App\Http\Controllers\MatchCalendarController::class)->name('matches.calendar');
     Route::post("/matches/{booking}/join", [App\Http\Controllers\MatchController::class, "join"])->name("matches.join");
     Route::delete("/matches/{booking}/leave", [App\Http\Controllers\MatchController::class, "leave"])->name("matches.leave");
 });
