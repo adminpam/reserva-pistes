@@ -41,6 +41,7 @@
     </svg>
 </section>
 
+<div class="rp-home-workspace">
 <section class="rp-compare-panel" aria-labelledby="compare-heading">
     <h2 id="compare-heading">Comparar clubes</h2>
     @if($clubsForComparison->count() >= 2)
@@ -116,6 +117,7 @@
         </div>
     </section>
 </section>
+</div>
 <noscript>
     <p class="rp-map-message">Activa JavaScript para consultar el mapa y filtrar los clubes.</p>
 </noscript>

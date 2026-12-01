@@ -122,9 +122,26 @@ function optionsPanel(panel) {
         const label = form.elements.namedItem('label').value.trim();
         const selectedSports = sports.filter(input => input.checked).map(input => input.value);
         const values = Object.fromEntries(fields.map(key => [key, finder.elements.namedItem(key).value]));
-        if (!label || !selectedSports.length || Number(values.from_hour) >= Number(values.to_hour)
-            || !finder.elements.namedItem('budget').validity.valid) {
-            status.textContent = 'Pon un nombre, elige un deporte y revisa el horario y el presupuesto.';
+        if (!label) {
+            status.textContent = 'Pon un nombre al filtro.';
+            form.elements.namedItem('label').focus();
+            return;
+        }
+        if (!selectedSports.length) {
+            status.textContent = 'Marca al menos un deporte arriba y vuelve a guardar el filtro.';
+            return;
+        }
+        const start = finder.elements.namedItem('from_hour');
+        const end = finder.elements.namedItem('to_hour');
+        if (!start.validity.valid || !end.validity.valid || Number(start.value) >= Number(end.value)) {
+            status.textContent = 'La hora final debe ser posterior a la inicial.';
+            end.focus();
+            return;
+        }
+        const budget = finder.elements.namedItem('budget');
+        if (!budget.validity.valid) {
+            status.textContent = 'Introduce un presupuesto válido antes de guardar.';
+            budget.focus();
             return;
         }
         const presets = read(keys.filters).filter(item => item.label !== label);
