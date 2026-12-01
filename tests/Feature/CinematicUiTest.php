@@ -12,7 +12,7 @@ class CinematicUiTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_home_offers_a_skippable_local_3d_scene_without_video(): void
+    public function test_home_offers_two_local_sources_without_preloading_video(): void
     {
         $response = $this->get('/')->assertOk()->assertSee('data-cinematic-gate', false)
             ->assertSee('brand/cinematic.js', false)->assertSee('brand/cinematic.css', false)
@@ -26,10 +26,8 @@ class CinematicUiTest extends TestCase
         $scene = $xpath->query('//*[@data-rp-cinematic]');
         $this->assertSame(1, $scene->length);
         $this->assertTrue($scene->item(0)->hasAttribute('hidden'));
-        $this->assertStringContainsString('brand/serve3d/scene.js?v=', $scene->item(0)->getAttribute('data-scene-src'));
-        $this->assertStringContainsString('brand/serve3d/three-r165.', $scene->item(0)->getAttribute('data-engine-src'));
-        $this->assertStringContainsString('.js?v=', $scene->item(0)->getAttribute('data-engine-src'));
-        // El renderer y el motor se crean solo si la presentación va a mostrarse.
+        $this->assertStringContainsString('brand/video/intro-landscape.mp4?v=', $scene->item(0)->getAttribute('data-landscape-src'));
+        $this->assertStringContainsString('brand/video/intro-portrait.mp4?v=', $scene->item(0)->getAttribute('data-portrait-src'));
         $this->assertSame(1, $xpath->query('//*[@data-rp-cinematic]//*[@data-cinematic-host]')->length);
         $this->assertSame(0, $xpath->query('//*[@data-rp-cinematic]//canvas')->length);
         $this->assertSame(1, $xpath->query('//*[@data-rp-cinematic]//button[@data-cinematic-skip and @type="button"]')->length);
@@ -40,7 +38,7 @@ class CinematicUiTest extends TestCase
     {
         foreach (['/login', '/register'] as $path) {
             $this->get($path)->assertOk()->assertDontSee('data-rp-cinematic', false)
-                ->assertDontSee('brand/cinematic.js', false)->assertDontSee('brand/serve3d/', false);
+                ->assertDontSee('brand/cinematic.js', false)->assertDontSee('brand/video/', false);
         }
     }
 

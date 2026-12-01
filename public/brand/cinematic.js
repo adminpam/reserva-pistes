@@ -1,7 +1,33 @@
-/* Presentación 3D opcional. Solo se importa la escena si esta portada puede
-   mostrarla; el mapa y sus formularios quedan disponibles al terminar o fallar. */
+/* Vídeo opcional. Se elige una sola variante después de la carga. */
 const mounted = new WeakMap();
-export function mountCinematic(doc=document, env=globalThis,{loadScene=(source,engine)=>Promise.all([import(source),import(engine)]).then(([core,Three])=>({playServe:core.createServePlayer(Three)}))}={}) {
+
+export function playIntroVideo(host, source, onDone, {onError, onFrame}) {
+    const video = host.ownerDocument.createElement('video');
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.disablePictureInPicture = true;
+    const onPlaying = () => onFrame();
+    const cancel = () => {
+        video.removeEventListener('playing', onPlaying);
+        video.removeEventListener('ended', onDone);
+        video.removeEventListener('error', onError);
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        video.remove();
+    };
+    video.addEventListener('playing', onPlaying);
+    video.addEventListener('ended', onDone);
+    video.addEventListener('error', onError);
+    host.append(video);
+    video.src = source;
+    Promise.resolve(video.play()).catch(onError);
+    return cancel;
+}
+
+export function mountCinematic(doc=document, env=globalThis, {playVideo=playIntroVideo}={}) {
     if (mounted.has(doc)) return mounted.get(doc);
     const scene = doc.querySelector('[data-rp-cinematic]'), root = doc.documentElement;
     if (!scene || !root.classList.contains('rp-cinematic-pending')) return null;
@@ -17,13 +43,17 @@ export function mountCinematic(doc=document, env=globalThis,{loadScene=(source,e
         if (closed) return;
         closed = true;observer?.disconnect();for (const id of timers) env.clearTimeout(id);timers.clear();listeners.forEach(remove=>remove());
         const cancel=cancelScene;cancelScene=undefined;
-        try {cancel?.();} catch { /* La limpieza de GPU no debe impedir abrir la página. */ }
+        try {cancel?.();} catch { /* La limpieza del vídeo no debe impedir abrir la página. */ }
         host.replaceChildren();scene.hidden = true;root.classList.remove('rp-cinematic-pending','rp-cinematic-playing');
         for (const element of owned) {element.inert=false;element.removeAttribute('data-rp-cinematic-inert');}
         if (scene.contains(doc.activeElement) && previous?.isConnected && previous !== doc.body) previous.focus?.({preventScroll:true});
         if (status) status.textContent = 'Página preparada.';
     };
-    const reveal = () => {if (closed) return;scene.classList.add('is-revealing');later(finish,160);};
+    const reveal = () => {
+        if (closed) return;
+        scene.classList.add('is-revealing');
+        later(finish, 560);
+    };
     const start = () => {
         if (closed || started || root.classList.contains('rp-loading')) return;
         if (media.matches || env.navigator?.connection?.saveData || doc.hidden) {finish();return;}
@@ -33,18 +63,20 @@ export function mountCinematic(doc=document, env=globalThis,{loadScene=(source,e
         });
         skip.focus({preventScroll:true});
         later(()=>{if(!playing)finish();},2500);later(finish,8500);
-        if (!scene.dataset.sceneSrc || !scene.dataset.engineSrc) {finish();return;}
-        Promise.resolve().then(()=>loadScene(scene.dataset.sceneSrc,scene.dataset.engineSrc)).then(core=>{
-            if (closed) return;
-            const cancel=core.playServe(host,reveal,{env,onError:finish,onFrame:()=>{
-                if(closed||playing)return;playing=true;root.classList.add('rp-cinematic-playing');
-                if(status)status.textContent='Presentación 3D. Pulsa Escape para saltarla.';
-                // Cubre también un motor sustituido que deja de devolver fotogramas.
+        const portrait = env.matchMedia('(orientation: portrait)').matches;
+        const source = portrait ? scene.dataset.portraitSrc : scene.dataset.landscapeSrc;
+        if (!source) {finish();return;}
+        try {
+            const cancel = playVideo(host, source, reveal, {onError:finish,onFrame:()=>{
+                if (closed || playing) return;
+                playing = true;
+                root.classList.add('rp-cinematic-playing');
+                if (status) status.textContent = 'Presentación. Pulsa Escape para saltarla.';
                 later(finish,6000);
             }});
-            cancelScene=typeof cancel==='function'?cancel:undefined;
-            if(closed){cancelScene?.();cancelScene=undefined;}
-        }).catch(finish);
+            cancelScene = typeof cancel === 'function' ? cancel : undefined;
+            if (closed) {cancelScene?.();cancelScene=undefined;}
+        } catch {finish();}
     };
     on(skip,'click',finish);
     on(doc,'keydown',event=>{if(closed||!started)return;if(event.key==='Escape'){event.preventDefault();finish();}else if(event.key==='Tab'){event.preventDefault();skip.focus({preventScroll:true});}});
