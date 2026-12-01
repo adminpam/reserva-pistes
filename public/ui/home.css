@@ -15,7 +15,8 @@
 .rp-home-hero p { margin-top: 18px; max-width: 55ch; font-size: clamp(18px, 1.85vw, 29px); line-height: 1.35; letter-spacing: -.025em; color: #47665f; }
 .rp-home-heading-phone { display: none; }
 .rp-home-hero__art { display: block; width: 100%; height: auto; overflow: visible; }
-.rp-explorer { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.rp-home-page { --rp-sports-column: 360px; --rp-explorer-gap: 16px; }
+.rp-explorer { display: grid; grid-template-columns: var(--rp-sports-column, 360px) minmax(0, 1fr); gap: var(--rp-explorer-gap, 16px); align-items: stretch; }
 .rp-sports {
     min-width: 0; margin: 0; padding: 20px; background: #fff;
     border: 1px solid #dce8e4; border-radius: 20px; box-shadow: 0 1px 2px #123b3303;
@@ -113,6 +114,20 @@
 .rp-explorer.is-map-unavailable .rp-map-frame { display:none; }
 .rp-explorer.is-map-unavailable .rp-club-drawer { display:flex; flex-direction:column; min-width:0; background:white; border:1px solid #dce8e2; border-radius:20px; }
 .rp-explorer.is-map-unavailable .rp-drawer-heading { display:none; }
+@media (width > 1100px) {
+    .rp-home-page .rp-compare-panel {
+        max-width: none;
+        margin-inline: calc(var(--rp-sports-column) + var(--rp-explorer-gap)) 0;
+    }
+    .rp-explorer .rp-map-frame {
+        height: auto;
+        min-height: clamp(560px, 60vh, 720px);
+    }
+    .rp-explorer #rp-club-map {
+        position: absolute;
+        inset: 0;
+    }
+}
 @media(max-width:1100px) {
     .rp-home-page .site-main { padding-inline:24px; }
     .rp-home-hero { grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr); min-height:240px; padding:28px 0; gap:20px; }
@@ -164,3 +179,30 @@
     .rp-selected-club .rp-club-card img { width:54px; height:72px; }
 }
 @media(prefers-reduced-motion:reduce) { .rp-club-drawer,.rp-map-marker,.rp-sport-choice label { transition:none; } }
+
+/* Comparador y mapa comparten columna. Los deportes empiezan junto al comparador. */
+@supports (grid-template-rows: subgrid) {
+    @media (min-width: 1101px) {
+        .rp-home-workspace {
+            display: grid;
+            grid-template-columns: var(--rp-sports-column) minmax(0, 1fr);
+            grid-template-rows: auto auto;
+            gap: var(--rp-explorer-gap);
+            margin-top: 24px;
+        }
+        .rp-home-page .rp-home-workspace > .rp-compare-panel {
+            grid-area: 1 / 2;
+            z-index: 1;
+            margin: 0;
+            min-width: 0;
+        }
+        .rp-home-workspace > .rp-explorer {
+            grid-area: 1 / 1 / 3 / 3;
+            grid-template-columns: subgrid;
+            grid-template-rows: subgrid;
+        }
+        .rp-home-workspace .rp-sports { grid-area: 1 / 1 / 3 / 2; }
+        .rp-home-workspace .rp-map-frame,
+        .rp-home-workspace .rp-club-drawer { grid-area: 2 / 2; }
+    }
+}

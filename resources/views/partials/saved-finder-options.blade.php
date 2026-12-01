@@ -15,7 +15,7 @@
                 <label for="saved-filter-name">Nombre del filtro</label>
                 <div class="rp-saved-actions">
                     <input id="saved-filter-name" name="label" maxlength="60" required placeholder="Pádel por la tarde">
-                    <button class="btn btn-primary" type="submit">Guardar filtro</button>
+                    <button class="btn btn-primary" type="submit" data-quieto="true">Guardar filtro</button>
                 </div>
             </form>
             <ul data-filter-list></ul>
