@@ -9,6 +9,9 @@
     @include('partials.banner', ['title' => 'Partidos abiertos', 'subtitle' => 'Encuentra gente para jugar en tu club favorito.'])
 @endsection
 @section('content')
+@if(request()->filled('invitation'))
+<p><a href="{{ route('matches.index') }}">Ver todos los partidos abiertos</a></p>
+@else
 <form class="rp-filter-bar rp-filter-bar--sports" method="GET" action="{{ route('matches.index') }}">
     <fieldset class="rp-match-sports">
         <legend>Deportes · elige uno o varios</legend>
@@ -19,6 +22,7 @@
     <label class="rp-toggle"><input type="checkbox" name="my_level" value="1" @checked(request()->boolean('my_level'))> Solo mi nivel</label>
     <button class="btn btn-primary" type="submit">@include('partials.ui-icon', ['name' => 'filter']) Filtrar</button>
 </form>
+@endif
 <div class="rp-list">
 @forelse($matches as $match)
     @php($apuntado = $match->players->contains('id', auth()->id()))
@@ -46,7 +50,7 @@
         </div>
     </article>
 @empty
-    @include('partials.empty-state', ['title' => 'No hay partidos con esos filtros', 'text' => 'Prueba otro deporte o abre un partido desde la ficha de un club.', 'href' => route('home'), 'label' => 'Buscar un club'])
+    @include('partials.empty-state', ['title' => request()->filled('invitation') ? 'Este partido ya no está disponible' : 'No hay partidos con esos filtros', 'text' => 'Prueba otro deporte o abre un partido desde la ficha de un club.', 'href' => route('home'), 'label' => 'Buscar un club'])
 @endforelse
 </div>
 @endsection

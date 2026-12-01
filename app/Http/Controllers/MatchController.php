@@ -20,11 +20,13 @@ class MatchController extends Controller
     {
         $selectedSportSlugs = SportSelection::fromRequest($request);
         $filters = $request->validate([
+            'invitation' => ['sometimes', 'integer', 'min:1'],
             'club' => ['nullable', 'string', 'max:150'],
             'my_level' => ['sometimes', 'boolean'],
         ]);
         $matches = Booking::openUpcoming()
             ->with('court.club', 'court.sport', 'user:id,name', 'players:id,name,avatar_version')
+            ->when($filters['invitation'] ?? null, fn ($query, $id) => $query->whereKey($id))
             ->when($selectedSportSlugs, fn ($query) =>
                 $query->whereHas('court.sport', fn ($query) => $query->whereIn('slug', $selectedSportSlugs)))
             ->when($filters['club'] ?? null, fn ($query, $club) =>

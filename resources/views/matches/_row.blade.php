@@ -24,7 +24,12 @@
         @elseif($pasado)<span class="rp-badge rp-badge--muted">Jugado</span>
         @elseif($match->starts_at->isPast())<span class="rp-badge rp-badge--amber">En curso</span>
         @else
-            @if($soyOrganizador)<span class="rp-badge rp-badge--amber">Organizas tú</span>@endif
+            @if($soyOrganizador)
+                <span class="rp-badge rp-badge--amber">Organizas tú</span>
+                @if($match->status === 'confirmed')
+                    @include('matches._invite')
+                @endif
+            @endif
             <form method="POST" action="{{ route('matches.leave', $match) }}" data-confirm="{{ $soyOrganizador ? 'Se cancelará el partido para todos los jugadores. ¿Continuar?' : '¿Quieres salir de este partido?' }}">
                 @csrf @method('DELETE')<button class="btn {{ $soyOrganizador ? 'btn-danger' : 'btn-ghost' }}" type="submit">{{ $soyOrganizador ? 'Cancelar partido' : 'Salir' }}</button>
             </form>

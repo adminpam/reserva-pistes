@@ -4,6 +4,9 @@
 @section('banner')
     @include('partials.banner', ['title' => 'Mis partidos', 'subtitle' => 'Gestiona los partidos que organizas o en los que participas.'])
 @endsection
+@push('styles')
+<script type="module" src="{{ \App\Support\FrontendAsset::url('ui/match-invite.js') }}"></script>
+@endpush
 @section('content')
 @push('styles')<link rel="stylesheet" href="{{ \App\Support\FrontendAsset::url('ui/checkout.css') }}">@endpush
 <p><a href="{{ route('checkout.index') }}">Mis pagos de prueba</a></p>
