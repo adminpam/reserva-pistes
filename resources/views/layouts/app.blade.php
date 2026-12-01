@@ -54,6 +54,7 @@
     <link rel="stylesheet" href="{{ \App\Support\FrontendAsset::url('ui/sounds.css') }}">
     <script type="module" src="{{ \App\Support\FrontendAsset::url('ui/sounds.js') }}"></script>
     <script type="module" src="{{ \App\Support\FrontendAsset::url('brand/gateway-navigation.js') }}"></script>
+    <script type="module" src="{{ \App\Support\FrontendAsset::url('ui/mobile-menu.js') }}"></script>
     @if(request()->routeIs('home')) @include('partials.cinematic-head') @endif
     @stack('styles')
 </head>
