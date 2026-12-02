@@ -1,5 +1,5 @@
 /* Buscador: cada resultado explica su encaje. Estilos limitados a esta página. */
-.rp-finder { max-width:1420px; margin:0 auto; color:#073c34; }
+.rp-finder { max-width:1420px; margin:0 auto; padding-block-start:clamp(16px, 2.5vw, 32px); color:#073c34; }
 .rp-finder-hero { display:grid; grid-template-columns:1.6fr 1fr; align-items:center; gap:40px; padding:42px; border-radius:24px; background:#003d35; color:#fff; overflow:hidden; }
 .rp-finder h1 { font:800 clamp(32px,4vw,58px)/1.05 'Manrope',sans-serif; letter-spacing:-.045em; margin:10px 0 20px; color:inherit; }
 .rp-finder-hero p { max-width:50ch; line-height:1.6; color:#d6e9e1; }
