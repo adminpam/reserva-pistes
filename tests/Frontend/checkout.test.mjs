@@ -7,7 +7,7 @@ const uuid = 'ea14b67a-43e9-4127-8aa5-0af345f9bd73';
 function surface() {
     const handlers = {}, clock = {ms: 0, now() {return this.ms;}};
     const button = {disabled: false, focus() {this.focused = true;}}, output = {}, message = {hidden: true}, tool = {hidden: true};
-    const fields = Object.fromEntries(['holder', 'number', 'expiry', 'cvc'].map(name => [`payment[${name}]`, {value: ''}]));
+    const fields = Object.fromEntries(['holder', 'number', 'expiry', 'cvc'].map(name => [`payment[${name}]`, {value: '', events:[], dispatchEvent(event){this.events.push(event);}}]));
     const form = {valid: true, elements: {namedItem: name => fields[name]}, checkValidity() {return this.valid;}, addEventListener: (name, fn) => handlers[name] = fn};
     const fill = {dataset: {demoCard: '4242424242424242'}, addEventListener: (name, fn) => handlers.fill = fn};
     const root = {querySelector: selector => ({'[data-payment-form]': form, '[data-checkout-clock]': {dataset: {expires: expiry, serverNow: initial}}, '[data-pay-button]': button, '[data-countdown]': output, '[data-expiry-message]': message})[selector], querySelectorAll: selector => selector === '[data-demo-tools]' ? [tool] : [fill]};
@@ -94,4 +94,22 @@ test('cambiar selección o volver desde caché renueva la clave; repetir el env�
     assert.equal(field.value, 'unchanged');
     pageHandlers.pageshow({persisted: true});
     assert.equal(field.value, uuid);
+});
+
+test('un error asíncrono permite corregir y reintentar el pago sin recargar',()=>{
+    const s=surface();s.button.textContent='Pagar';s.handlers.submit(event());assert.equal(s.button.disabled,true);
+    s.handlers['rp:submission-failed']();assert.equal(s.button.disabled,false);
+    const retry=event();s.handlers.submit(retry);assert.equal(retry.prevented,false);
+});
+test('el pago caducado permanece bloqueado después de un error asíncrono',()=>{
+    const s=surface();s.handlers.submit(event());s.clock.ms=300001;s.handlers['rp:submission-failed']();assert.equal(s.button.disabled,true);
+});
+
+test('el relleno de prueba notifica input y change después de completar todos los campos',()=>{
+    const s=surface(),received=[];
+    for(const [name,field] of Object.entries(s.fields))field.dispatchEvent=event=>{
+        assert.ok(Object.values(s.fields).every(x=>x.value!==''));received.push([name,event.type,event.bubbles]);
+    };
+    s.handlers.fill();assert.equal(received.length,8);
+    for(const name of Object.keys(s.fields))assert.deepEqual(received.filter(x=>x[0]===name).map(x=>x.slice(1)),[['input',true],['change',true]]);
 });

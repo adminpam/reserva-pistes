@@ -112,3 +112,7 @@ html { scroll-padding-top:calc(var(--rp-header-h) + 12px); }
 .avatar, .rp-player, .rp-profile-avatar { overflow:hidden; }
 .rp-avatar-image { display:block; width:100%; height:100%; max-width:100%; object-fit:cover; border-radius:inherit; }
 .rp-avatar-current { display:grid; place-items:center; width:100%; height:100%; border-radius:inherit; }
+
+/* Separación de los avisos respecto a la cabecera, también en la portada. */
+.site-main > .flash:first-child { margin-block-start:clamp(16px,2vw,24px); }
+@media (max-width:720px) { .rp-home-page .site-main > .flash { margin-inline:16px; } }

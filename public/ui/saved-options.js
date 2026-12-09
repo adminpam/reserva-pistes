@@ -124,7 +124,7 @@ function optionsPanel(panel) {
         const values = Object.fromEntries(fields.map(key => [key, finder.elements.namedItem(key).value]));
         if (!label) {
             status.textContent = 'Pon un nombre al filtro.';
-            form.elements.namedItem('label').focus();
+            form.elements.namedItem('label').focus({preventScroll:true});
             return;
         }
         if (!selectedSports.length) {
@@ -135,13 +135,13 @@ function optionsPanel(panel) {
         const end = finder.elements.namedItem('to_hour');
         if (!start.validity.valid || !end.validity.valid || Number(start.value) >= Number(end.value)) {
             status.textContent = 'La hora final debe ser posterior a la inicial.';
-            end.focus();
+            end.focus({preventScroll:true});
             return;
         }
         const budget = finder.elements.namedItem('budget');
         if (!budget.validity.valid) {
             status.textContent = 'Introduce un presupuesto válido antes de guardar.';
-            budget.focus();
+            budget.focus({preventScroll:true});
             return;
         }
         const presets = read(keys.filters).filter(item => item.label !== label);
