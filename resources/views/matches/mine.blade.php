@@ -5,6 +5,7 @@
     @include('partials.banner', ['title' => 'Mis partidos', 'subtitle' => 'Gestiona los partidos que organizas o en los que participas.'])
 @endsection
 @push('styles')
+<link rel="stylesheet" href="{{ \App\Support\FrontendAsset::url('ui/match-invite.css') }}">
 <script type="module" src="{{ \App\Support\FrontendAsset::url('ui/match-invite.js') }}"></script>
 @endpush
 @section('content')

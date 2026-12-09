@@ -23,9 +23,9 @@ class PasswordController extends Controller
         }
         RateLimiter::hit($key, 60);
         $data = $request->validate([
-            'current_password' => ['required', 'string', 'max:1000'],
+            'current_password' => ['bail', 'required', 'string', 'max:1000', 'current_password'],
             'password' => PasswordRules::creation(),
-        ]);
+        ], ['current_password.current_password' => 'La contraseña actual no es correcta.']);
         DB::transaction(function () use ($request, $data): void {
             $user = User::query()->lockForUpdate()->findOrFail($request->user()->id);
             if (! Hash::check($data['current_password'], $user->password)) {

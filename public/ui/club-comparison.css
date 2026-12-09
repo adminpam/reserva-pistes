@@ -8,19 +8,28 @@
     color: #073c34;
 }
 .rp-compare-form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: start;
     gap: 14px;
 }
 .rp-compare-form label {
-    flex: 1 1 220px;
+    display: grid;
+    align-content: start;
     min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
     font-weight: 700;
 }
 .rp-compare-form select {
     display: block;
     width: 100%;
+    box-sizing: border-box;
+    height: 48px;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 20px;
     padding: 10px;
     margin-top: 5px;
     border: 1px solid #8ea79b;
@@ -44,3 +53,12 @@
 .rp-compare-table thead { background: #edf5f1; }
 .rp-compare-table th:first-child { width: 27%; }
 .rp-compare-panel a { text-decoration: underline; }
+
+/* El aviso ocupa su propia fila; los controles conservan la misma línea. */
+.rp-compare-form > .rp-validation-summary { grid-column:1/-1; margin:0 0 8px; }
+.rp-compare-form > .btn { align-self:start; height:48px; min-height:48px; margin-top:27px; }
+.rp-compare-form .rp-field-error { font-weight:600; }
+@media (max-width:720px) {
+    .rp-compare-form { grid-template-columns:minmax(0,1fr); }
+    .rp-compare-form > .btn { width:100%; margin-top:0; }
+}

@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // sus cabeceras X-Forwarded-* para que los enlaces se generen con https.
         $middleware->trustProxies(at: "*");
         $middleware->append(\App\Http\Middleware\MarkApplicationResponse::class);
+        $middleware->web(append: [\App\Http\Middleware\FormSubmissionResponse::class]);
 
         $middleware->alias([
             "role" => \App\Http\Middleware\EnsureRole::class,

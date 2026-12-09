@@ -1,0 +1,23 @@
+/* Invitación: ancho estable al abrir, QR centrado y contenido sin saltos. */
+.rp-record--match { align-items:start; }
+.rp-record--match .rp-match-actions { width:clamp(230px,24vw,340px); max-width:100%; min-width:0; justify-self:end; align-self:start; overflow-anchor:none; }
+.rp-invite { width:100%; min-width:0; border:1px solid #c9ded5; border-radius:14px; background:#f6faf8; box-sizing:border-box; overflow-anchor:none; }
+.rp-invite > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; color:#064e40; font-weight:700; font-size:14px; line-height:1.45; cursor:pointer; list-style:none; }
+.rp-invite > summary::-webkit-details-marker { display:none; }
+.rp-invite > summary::after { content:''; flex:none; width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform 240ms ease; }
+.rp-invite[open] > summary::after { transform:rotate(225deg); }
+.rp-invite > summary:focus-visible { outline:3px solid #0a8a7166; outline-offset:3px; border-radius:12px; }
+.rp-invite__body { display:grid; gap:12px; min-width:0; padding:2px 16px 16px; box-sizing:border-box; }
+.rp-invite__label { display:grid; gap:7px; color:#315d50; font-size:12px; line-height:1.5; font-weight:600; }
+.rp-invite__label input { width:100%; min-width:0; max-width:100%; box-sizing:border-box; height:44px; padding:10px 12px; border:1px solid #bfd4ca; border-radius:10px; background:white; color:#244d40; font-size:13px; }
+.rp-match-actions .rp-invite .btn { width:100%; min-width:0; box-sizing:border-box; padding:11px 14px; font-size:13px; }
+.rp-invite [data-invite-status] { margin:0; text-align:center; font-size:12px; line-height:1.5; color:#426456; }
+.rp-invite [data-invite-status]:empty { display:none; }
+.rp-invite [data-invite-qr] { display:grid; justify-items:center; align-items:center; min-width:0; padding:8px; border:1px solid #dfeae4; border-radius:12px; background:white; text-align:center; font-size:13px; }
+.rp-invite [data-invite-qr] canvas { display:block; max-width:100%; height:auto; margin-inline:auto; image-rendering:pixelated; }
+.rp-invite__calendar { display:block; padding:5px 0; text-align:center; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+@media (max-width:720px) {
+    .rp-record--match .rp-match-actions { display:grid; grid-template-columns:minmax(0,1fr); width:100%; justify-self:stretch; flex-basis:100%; }
+    .rp-record--match .rp-match-actions > form .btn { width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { .rp-invite > summary::after { transition:none; } }

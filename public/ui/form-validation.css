@@ -1,11 +1,50 @@
 /* Avisos compartidos: el error se expresa con texto, icono y borde. */
-.rp-form-grid > .rp-field { align-self:start; align-content:start; }
+/* Filas intrínsecas: un aviso no estira la distancia entre etiqueta y control. */
+form[data-rp-validated], .rp-admin-row:has(> .rp-validation-summary), .rp-sport-admin:has(> .rp-validation-summary) { overflow-anchor:none; }
+.rp-admin-row > .rp-validation-summary { grid-column:1/-1; margin-bottom:0; }
+form[data-rp-validated] .rp-field { align-self:start; align-content:start; }
+form[data-rp-validated] .rp-field > label { line-height:1.5; }
+.rp-validation-field { display:grid; gap:7px; min-width:0; }
+.rp-saved-actions > .rp-validation-field { flex:1 1 170px; }
+.rp-saved-actions > .rp-validation-field input { min-height:48px; height:48px; }
+.rp-saved-actions:has(> .rp-validation-field) { align-items:flex-start; }
+.rp-finder-fields, .rp-checkout__short-fields { align-items:start; }
+form.rp-filter-bar[data-rp-validated] { align-items:start; }
+form.rp-filter-bar--date[data-rp-validated] > .btn { align-self:start; margin-top:28px; }
+.rp-profile-name:has(> .rp-validation-field) { align-items:start; }
+.rp-profile-name:has(> .rp-validation-field) > label { margin-top:12px; }
+@media (max-width:1200px) { .rp-profile-name:has(> .rp-validation-field) > label { margin-top:0; } }
+.rp-admin-actions:has(form[data-rp-validated]) { align-items:flex-start; }
+.rp-admin-actions form[data-rp-validated], .rp-sport-admin form[data-rp-validated] { flex-wrap:wrap; align-items:flex-start; align-content:flex-start; }
+.rp-admin-actions form[data-rp-validated]:has(> .rp-field) > .btn,
+.rp-sport-admin form[data-rp-validated]:has(> .rp-field) > .btn,
+.rp-admin-actions > form[data-rp-validated]:not(:has(> .rp-field)),
+.rp-admin-actions > .rp-badge { margin-top:28px; align-self:flex-start; }
+@media (max-width:720px) { form.rp-filter-bar--date[data-rp-validated] > .btn { margin-top:0; } }
+@media (max-width:480px) {
+    .rp-admin-actions form[data-rp-validated] > .btn,
+    .rp-admin-actions > form[data-rp-validated],
+    .rp-admin-actions > .rp-badge { margin-top:0; }
+}
 .rp-field-error { display:grid; grid-template-columns:18px minmax(0,1fr); align-items:start; column-gap:8px; margin:8px 0 0; color:#a52e25; font-size:13px; line-height:1.5; font-weight:600; overflow-wrap:anywhere; }
 .rp-field-error::before { content:''; display:block; width:18px; height:18px; margin-top:calc((1.5em - 18px)/2); background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' fill='none' stroke='%23a52e25' stroke-width='1.6'/%3E%3Cpath d='M10 5.5v5' stroke='%23a52e25' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14' r='1' fill='%23a52e25'/%3E%3C/svg%3E"); }
 .rp-app input[aria-invalid=true]:not([type=radio]):not([type=checkbox]),
 .rp-app select[aria-invalid=true], .rp-app textarea[aria-invalid=true],
 input[aria-invalid=true]:not([type=radio]):not([type=checkbox]), select[aria-invalid=true], textarea[aria-invalid=true] { border-color:#bd4538; box-shadow:0 0 0 2px #bd453812; background-color:#fffafa; }
-input[aria-invalid=true]:focus, select[aria-invalid=true]:focus, textarea[aria-invalid=true]:focus { outline:3px solid #bd453838; outline-offset:2px; }
+/* Mayor especificidad que el foco verde de screens.css, también con teclado. */
+form :is(input,select,textarea)[aria-invalid=true]:is(:focus,:focus-visible),
+.rp-app form :is(input,select,textarea)[aria-invalid=true]:is(:focus,:focus-visible) {
+    border-color:#bd4538; outline:2px solid #bd4538; outline-offset:2px;
+    box-shadow:0 0 0 2px #bd453812; background-color:#fffafa;
+}
+form :is(.rp-slot-choice,.rp-sport-choice,.rp-finder-sport,.rp-level-scale) input[aria-invalid=true] + label {
+    border-color:#bd4538; background:#fffafa; color:#a52e25;
+}
+form :is(.rp-slot-choice,.rp-sport-choice,.rp-finder-sport,.rp-level-scale) input[aria-invalid=true]:focus-visible + label {
+    outline:2px solid #bd4538; outline-offset:2px; box-shadow:none;
+}
+form .rp-choice-grid label:has(input[aria-invalid=true]) { border-color:#bd4538; background:#fffafa; color:#a52e25; }
+form .rp-choice-grid label:has(input[aria-invalid=true]:focus-visible) { outline:2px solid #bd4538; outline-offset:2px; }
 .rp-slot-choice input[aria-invalid=true]+label { border-color:#bd4538; }
 .rp-validation-summary { grid-column:1/-1; flex-basis:100%; width:100%; min-width:0; padding:15px 18px; margin:0 0 18px; border:1px solid #e3b8af; border-left:4px solid #b73d2e; border-radius:12px; background:#fff7f3; color:#713128; text-align:left; }
 .rp-validation-summary strong { display:block; font-size:15px; line-height:1.4; }
@@ -20,4 +59,14 @@ input[aria-invalid=true]:focus, select[aria-invalid=true]:focus, textarea[aria-i
 @media(max-width:600px) {
     .rp-validation-summary { padding:13px 14px; margin-bottom:14px; }
     [data-validation-fallback] { padding:14px 16px; }
+}
+
+/* Requisitos cumplidos: color positivo sin solaparse con el rojo de error. */
+form :is(input,select,textarea)[data-rp-valid=true]:not([aria-invalid=true]):not([type=radio]):not([type=checkbox]),
+.rp-app form :is(input,select,textarea)[data-rp-valid=true]:not([aria-invalid=true]):not([type=radio]):not([type=checkbox]) {
+    border-color:#21816c; background-color:#f4fcf8; box-shadow:none;
+}
+form :is(input,select,textarea)[data-rp-valid=true]:not([aria-invalid=true]):is(:focus,:focus-visible),
+.rp-app form :is(input,select,textarea)[data-rp-valid=true]:not([aria-invalid=true]):is(:focus,:focus-visible) {
+    outline:2px solid #21816c; outline-offset:2px; box-shadow:0 0 0 2px #21816c12;
 }

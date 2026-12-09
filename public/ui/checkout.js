@@ -15,6 +15,7 @@ export function mountCheckout(root, clock = {now: () => performance.now()}, sche
     const expiredMessage = root.querySelector('[data-expiry-message]');
     const began = clock.now();
     let sending = false;
+    const originalButtonText = button.textContent;
     const tick = () => {
         const left = remainingSeconds(timer.dataset.expires, timer.dataset.serverNow, clock.now() - began);
         if (output) output.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
@@ -28,11 +29,19 @@ export function mountCheckout(root, clock = {now: () => performance.now()}, sche
             if (sending || tick() === 0) return;
             const values = demoValues(fill.dataset.demoCard, new Date(timer.dataset.serverNow));
             if (!values) return;
+            const changed = [];
             for (const [key, value] of Object.entries(values)) {
                 const field = form.elements.namedItem(`payment[${key}]`);
-                if (field) field.value = value;
+                if (field) {field.value = value; changed.push(field);}
             }
-            button.focus();
+            // Asignar .value no dispara eventos: notificar después de rellenar
+            // TODOS los datos para que no queden errores de campos ya completos.
+            for (const field of changed) {
+                const FieldEvent = field.ownerDocument?.defaultView?.Event || globalThis.Event;
+                field.dispatchEvent(new FieldEvent('input', {bubbles:true}));
+                field.dispatchEvent(new FieldEvent('change', {bubbles:true}));
+            }
+            button.focus({preventScroll:true});
         });
     }
     form.addEventListener('submit', event => {
@@ -40,6 +49,11 @@ export function mountCheckout(root, clock = {now: () => performance.now()}, sche
         sending = true;
         button.disabled = true;
         button.textContent = 'Comprobando pago de prueba…';
+    });
+    form.addEventListener('rp:submission-failed', () => {
+        sending = false;
+        button.textContent = originalButtonText;
+        tick();
     });
     tick();
     const interval = schedule(tick);
